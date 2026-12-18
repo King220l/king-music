@@ -2,7 +2,7 @@
 
 Together 0.2.2 and Together Server 0.1.2 target exactly 26.1, 26.1.1, 26.1.2,
 26.2 and 26.3 with Java 25. Use the existing Core 0.5.16 release for the player's
-Minecraft version, matching Fabric API and Loader 0.18.4 or newer (26.3 requires
+Minecraft version from the `v0.5.16-fabric-<version>` port releases, matching Fabric API and Loader 0.18.4 or newer (26.3 requires
 its version's newer loader). Lyrics remains optional. Visualizer is excluded.
 
 The same client JAR and the same server JAR serve all five targets. Core source
@@ -33,8 +33,9 @@ different game versions on one server requires separate server compatibility.
 
 Together Server is installed with Fabric API on the server. It does not require
 Core or the client Together JAR on a dedicated server. Integrated-server loading
-is exercised by the game tests below; a standalone dedicated launch is not yet
-verified.
+is exercised by the game tests below. The actual 26.3 dedicated server also
+started and shut down successfully with Fabric API and Together Server, without
+Core or client Together. The test bound only to localhost on an ephemeral port.
 
 ## Verification
 
@@ -43,9 +44,25 @@ beta relay passed six synthetic protocol checks: room creation/join, track and
 position, pause/seek revision, host transfer and publication by the new host.
 Both generated test identities left their test room.
 
-26.3 passed 42 existing production checks and 16 Together game checks with the
+26.3 passed 43 existing production checks and 16 Together game checks with the
 same candidate client/server JARs. The Together screenshot was visually inspected.
-The other four game targets are currently being checked.
+The same final JAR bytes passed all five targets:
+
+| Minecraft | Existing production assertions | Together assertions |
+|---|---:|---:|
+| 26.1 | 36 | 16 |
+| 26.1.1 | 36 | 16 |
+| 26.1.2 | 36 | 16 |
+| 26.2 | 36 | 16 |
+| 26.3 | 43 | 16 |
+
+The endpoint versions 26.1 and 26.3 Together screenshots were visually checked.
+These runs verified local signed-candidate authenticity. The twelve-row universal
+manifest preserves all ten previously released Core/Lyrics hashes and adds the two
+Together hashes. It is signed by the existing Ed25519 identity without exporting
+the private key, and registered at all five embedded manifest URLs. A fresh-online
+26.3 run passed all 43 Core/Lyrics checks and all 16 Together checks, including
+VERIFIED authenticity with no cached manifest.
 
 The test-only TogetherChecks uses an in-memory synthetic session and peer UUID.
 It never writes a real token or invokes Yandex login/audio endpoints. It exercises

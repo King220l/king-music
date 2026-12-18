@@ -89,7 +89,7 @@ def prepare(version):
     (config/'together.json').write_text('{"betaLink":false,"showBadges":true}',encoding='utf-8')
     shutil.copy2(PORTS/version/'run/options.txt',game/'options.txt')
     # Sign only local test candidates; publication is a separate, gated step.
-    manifest = ROOT/'official/together'/version/'manifest.txt'; manifest.parent.mkdir(parents=True,exist_ok=True)
+    manifest = work/'manifest.txt'; manifest.parent.mkdir(parents=True,exist_ok=True)
     manifest.write_text('# KING Music Together universal / '+version+'\n'+''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.name+'\n' for p in originals+[CLIENT,SERVER]),encoding='utf-8',newline='\n')
     sig = manifest.with_suffix('.sig')
     subprocess.run([str(JAVA/'java.exe'),str(ROOT/'tools/ReleaseSigner.java'),'sign',str(manifest),str(sig)],check=True)

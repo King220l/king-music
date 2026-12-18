@@ -27,9 +27,10 @@ for version in VERSIONS:
 trust = ROOT/'build/together-matrix/26.3/fresh-trust.txt'
 assert trust.exists() and trust.read_text(encoding='utf-8').startswith('PASS:')
 assert json.loads((ROOT/'build/together-relay-result.json').read_text())['testRoomsLeft']
+assert (ROOT/'build/together-dedicated/game/dedicated-result.txt').read_text(encoding='utf-8').startswith('PASS:')
 notes='''KING Music Together **0.2.2** и Together Server **0.1.2** — один комплект для Fabric **26.1, 26.1.1, 26.1.2, 26.2 и 26.3**.
 
-- Клиенту нужны Java 25, Core 0.5.16 для своей версии Minecraft и соответствующий Fabric API. Lyrics — по желанию.
+- Клиенту нужны Java 25, Core 0.5.16 из релиза `v0.5.16-fabric-<ваша версия>` и соответствующий Fabric API. Lyrics — по желанию.
 - Клиентский JAR Together одинаковый для всех пяти версий.
 - Для игры с другом на другой версии включите в Together «Связь без серверного мода · Бета» у обоих, войдите каждый в свой аккаунт Яндекса и используйте один код комнаты.
 - Together Server устанавливается на сервер с Fabric API. Core на выделенном сервере не требуется. Этот JAR также одинаковый для всех пяти версий.
