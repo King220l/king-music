@@ -85,6 +85,20 @@ tasks.register('portRegression', JavaExec) {
 }
 check.dependsOn waveRegression, portRegression
 
+sourceSets {
+    togetherRegression {
+        java.srcDirs = ['together-tests/src']
+        compileClasspath += sourceSets.main.compileClasspath + files(project(':together-server').sourceSets.main.output)
+        runtimeClasspath += compileClasspath
+    }
+}
+tasks.register('togetherRegression', JavaExec) {
+    dependsOn ':together-server:classes'
+    classpath = sourceSets.togetherRegression.runtimeClasspath
+    mainClass = 'studio.king220l.yamusic.rooms.server.RoomRegression'
+}
+check.dependsOn togetherRegression
+
 if (findProject(':smoke-tests') != null) {
     rootProject.project(':smoke-tests') {
         dependencies {

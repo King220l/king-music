@@ -6,7 +6,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.List;
 
@@ -173,7 +172,7 @@ final class TogetherScreen extends MusicScreen {
     @Override
     public boolean keyPressed(KeyEvent event) {
         if (input != null && input.isFocused() && join.active
-                && (event.key() == GLFW.GLFW_KEY_ENTER || event.key() == GLFW.GLFW_KEY_KP_ENTER)) {
+                && TogetherCompat.enterKey(event.key())) {
             addon.social.join(roomCode);
             return true;
         }

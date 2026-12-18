@@ -5,5 +5,5 @@ pluginManagement {
     }
 }
 rootProject.name = 'king-music-fabric-26.3'
-include 'lyrics'
+include 'lyrics', 'addon', 'together-server'
 if (gradle.startParameter.projectProperties.containsKey('smokeTest')) include 'smoke-tests'

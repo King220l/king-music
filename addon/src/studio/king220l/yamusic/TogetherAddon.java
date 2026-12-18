@@ -46,7 +46,7 @@ public final class TogetherAddon implements MusicExtension {
 
     @Override
     public void openSettings(Screen parent) {
-        Minecraft.getInstance().gui.setScreen(new TogetherScreen(mod, parent, this));
+        TogetherCompat.setScreen(new TogetherScreen(mod, parent, this));
     }
 
     @Override

@@ -1,0 +1,4 @@
+base.archivesName = 'King-Music-Together-Server'
+sourceSets.main.java.srcDir rootProject.file('together-network/src')
+jar { from(rootProject.file('resources/assets/yamusic/icon.png')) { into 'assets/king_music_together_server' } }
+jar { archiveFileName = "${base.archivesName.get()}-${project.version}-Fabric-26.1-26.3.jar" }
