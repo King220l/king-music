@@ -1,3 +1,13 @@
-# KING Music Fabric 26.1.2 — SHA-256 / Ed25519
+# KING Music Together 0.2.2 / Fabric 26.1-26.3
+171dd48b25d84ba268e132f5243c0fdb5468b627647888b235766c3e37a635fd  King-Music-Together-0.2.2-Fabric-26.1-26.3.jar
+6a16b0f00502072f1c7d161aab089c99cc6e3085e6f66dba1df2192224820ff3  King-Music-Together-Server-0.1.2-Fabric-26.1-26.3.jar
+806d9ff3f39ccd52943eadf575393b908ebc8a1285e1f84b7bb7236f74b48a09  King-Music-0.5.16-Fabric-26.1.jar
+24baf525d7bee8b68d52c0cfbea55cb3899f92f8c2be5b8c5d1e71772c4bdf64  King-Music-Lyrics-0.1.5-Fabric-26.1.jar
+94f448b0d3bd8d6befb5b14cca48c4812d912ea7289119558821af13eb7d5540  King-Music-0.5.16-Fabric-26.1.1.jar
+2cd3f04b7f04aad9b4c3a28e0b18d4836f787f18fbddebdfdbc7593c61f19165  King-Music-Lyrics-0.1.5-Fabric-26.1.1.jar
 6eacdd36695dd4922f8600bbeafe8152350b9cc75804d2a8d479fbd0f073cb83  King-Music-0.5.16-Fabric-26.1.2.jar
 7a83d28cc319bd8fc39297572400d57ac6833ec229d338454e8830d6d754e64f  King-Music-Lyrics-0.1.5-Fabric-26.1.2.jar
+36db89440660140cd38756d3f4fbc2894bd8a5a1e75f3f5f76fd83fa35faeb3f  King-Music-0.5.16-Fabric-26.2.jar
+10993781c26e5bbacc1ead4d68bd35be39173c367c2abb9144a6b7d2651e5912  King-Music-Lyrics-0.1.5-Fabric-26.2.jar
+f484e87e06c09ed75a43a84b118d18f0fd8cd9b3085317cf2be65813304557d9  King-Music-0.5.16-Fabric-26.3.jar
+15c5b0cad80159ec39d2ee406f40f6e948a905eb49c765fa9a574f5fc4f83473  King-Music-Lyrics-0.1.5-Fabric-26.3.jar
