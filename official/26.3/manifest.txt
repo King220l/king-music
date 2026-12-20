@@ -11,3 +11,4 @@
 10993781c26e5bbacc1ead4d68bd35be39173c367c2abb9144a6b7d2651e5912  King-Music-Lyrics-0.1.5-Fabric-26.2.jar
 f484e87e06c09ed75a43a84b118d18f0fd8cd9b3085317cf2be65813304557d9  King-Music-0.5.16-Fabric-26.3.jar
 15c5b0cad80159ec39d2ee406f40f6e948a905eb49c765fa9a574f5fc4f83473  King-Music-Lyrics-0.1.5-Fabric-26.3.jar
+bbbc57b6f79ec2e0cff231f12fed5c61ca44cb444ef3698802988997b9c72bcd  King-Music-0.5.17-Fabric-26.3.jar
