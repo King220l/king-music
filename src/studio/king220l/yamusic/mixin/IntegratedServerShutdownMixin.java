@@ -12,12 +12,12 @@ public abstract class IntegratedServerShutdownMixin {
     @Redirect(method = "halt(Z)V", at = @At(value = "INVOKE",
         target = "Lnet/minecraft/client/server/IntegratedServer;executeBlocking(Ljava/lang/Runnable;)V"))
     private void kingMusic$dispatchOnlyToLiveServer(IntegratedServer server, Runnable task) {
-        if (server.getRunningThread().isAlive()) {
+        if (server.isRunning() && !server.isStopped() && !server.isShutdown()) {
             server.executeBlocking(task);
         } else {
             // The worker cannot consume another queued task. The rest of halt(),
             // including the superclass shutdown and LAN-pinger cleanup, still runs.
-            LoggerFactory.getLogger("yamusic").info("KING Music: skipped queue wait for an already-stopped integrated server");
+            LoggerFactory.getLogger("yamusic").info("KING Music: skipped queue wait for a stopping or already-stopped integrated server");
         }
     }
 }

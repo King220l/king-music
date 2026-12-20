@@ -1,5 +1,8 @@
 # Universal Together for Fabric 26.1–26.3
 
+This report describes the original 0.2.2 validation with Core 0.5.16. The current
+26.3 Core 0.5.17 shutdown patch is documented in [FABRIC_26.3_FIX.md](FABRIC_26.3_FIX.md).
+
 Together 0.2.2 and Together Server 0.1.2 target exactly 26.1, 26.1.1, 26.1.2,
 26.2 and 26.3 with Java 25. Use the existing Core 0.5.16 release for the player's
 Minecraft version from the `v0.5.16-fabric-<version>` port releases, matching Fabric API and Loader 0.18.4 or newer (26.3 requires

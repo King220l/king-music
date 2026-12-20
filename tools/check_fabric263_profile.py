@@ -45,6 +45,12 @@ if full:
     text=text.replace('"Track HUD and Lyrics HUD render during world playback"', '"Track HUD and Lyrics HUD render during world playback; screen=" + (client.gui.screen()==null ? "none" : client.gui.screen().getClass().getName()) + "; audioError=" + mod.player.error()')
     text=text.replace('        tick++;', '        tick++;\n        if (client.gui.screen() != null && client.gui.screen().getClass().getName().equals("punchymoves.client.tutorial.TutorialScreen")) {\n            MusicMod.LOG.info("COMPAT: skipping Punchy Moves first-run tutorial in the isolated test only");\n            client.gui.screen().onClose();\n            return;\n        }')
     text=text.replace('} else if (stage == 17 && ready()) {', '} else if (stage == 17 && ready()) {\n                if (client.gui.screen() != null && client.gui.screen().getClass().getName().equals("punchymoves.client.ui.ConflictingAnimationsScreen")) {\n                    MusicMod.LOG.info("COMPAT: closing Punchy Moves informational animation-conflict screen in the isolated test only");\n                    client.gui.screen().onClose();\n                    return;\n                }')
+    if candidate:
+        text=text.replace('    private Screen title;', '    private Screen title;\n    private net.minecraft.client.server.IntegratedServer shutdownServer;')
+        needle='if (!TogetherChecks.network(client, mod)) return;\n                finish(client);'
+        replacement='if (!TogetherChecks.network(client, mod)) return;\n                shutdownServer = client.getSingleplayerServer();\n                client.disconnectWithProgressScreen();\n                client.gui.setScreen(new TitleScreen());\n                next();\n            } else if (stage == 23 && ready()) {\n                if (!shutdownServer.isShutdown()) return;\n                shutdownServer.halt(true);\n                check(shutdownServer.isStopped() && shutdownServer.isShutdown(), "Repeated halt after world saving returns without a dead event-loop wait");\n                finish(client);'
+        assert needle in text
+        text=text.replace(needle,replacement)
     source.write_text(text,encoding='utf-8')
     classes=work/'diagnostic-classes';classes.mkdir(exist_ok=True)
     compile_args=[json.loads(line) for line in (baseline/'compile.args').read_text(encoding='utf-8').splitlines()]
@@ -102,6 +108,6 @@ assert result.returncode==0,(result.returncode,work/'production.log')
 assert report.exists() and report.read_text(encoding='utf-8').startswith('PASS:'),work/'production.log'
 assert 'TOGETHER GAME COMPLETE 16' in text,work/'production.log'
 if online:assert 'Fresh production trust verified online without cached signature' in text
-if candidate and full:assert 'skipped queue wait for an already-stopped integrated server' in text
-(work/'exit-result.json').write_text(json.dumps({'exitCode':result.returncode,'coreVersion':'0.5.17' if candidate else '0.5.16','onlineTrust':online,'coreChecks':text.count('SMOKE PASS'),'togetherChecks':text.count('TOGETHER GAME PASS'),'shutdownGuardTriggered':'skipped queue wait for an already-stopped integrated server' in text},indent=2),encoding='utf-8')
+if candidate and full:assert 'skipped queue wait for a stopping or already-stopped integrated server' in text
+(work/'exit-result.json').write_text(json.dumps({'exitCode':result.returncode,'coreVersion':'0.5.17' if candidate else '0.5.16','onlineTrust':online,'coreChecks':text.count('SMOKE PASS'),'togetherChecks':text.count('TOGETHER GAME PASS'),'shutdownGuardTriggered':'skipped queue wait for a stopping or already-stopped integrated server' in text},indent=2),encoding='utf-8')
 print('PASS Fabric 26.3 / Loader 0.20.1 / API 0.170.0 /',text.count('SMOKE PASS'),'Core/Lyrics checks /',text.count('TOGETHER GAME PASS'),'Together checks / full pack:',full,flush=True)
