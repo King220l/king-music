@@ -8,7 +8,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 ARTIFACTS = {
-    'yamusic': ROOT / 'build/libs/King-Music-0.5.16-Fabric-26.3.jar',
+    'yamusic': ROOT / 'build/libs/King-Music-0.5.17-Fabric-26.3.jar',
     'king_music_lyrics': ROOT / 'lyrics/build/libs/King-Music-Lyrics-0.1.5-Fabric-26.3.jar',
 }
 
@@ -45,6 +45,7 @@ def verify():
                 for name, method, target in [
                     ('KeyboardMixin', b'keyPress', b'net/minecraft/client/KeyboardHandler'),
                     ('MouseMixin', b'onButton', b'net/minecraft/client/MouseHandler'),
+                    ('IntegratedServerShutdownMixin', b'halt(Z)V', b'net/minecraft/client/server/IntegratedServer'),
                 ]:
                     bytecode = archive.read('studio/king220l/yamusic/mixin/' + name + '.class')
                     assert method in bytecode and target in bytecode

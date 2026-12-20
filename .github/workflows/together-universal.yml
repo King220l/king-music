@@ -1,9 +1,9 @@
 name: Together universal 26.1-26.3
 on:
   push:
-    branches: ['port/together-fabric-26.1-26.3']
+    branches: ['port/together-fabric-26.1-26.3', 'fix/fabric-26.3-shutdown']
   pull_request:
-    branches: ['port/together-fabric-26.1-26.3']
+    branches: ['port/together-fabric-26.1-26.3', 'fix/fabric-26.3-shutdown']
 permissions:
   contents: read
 jobs:
@@ -21,3 +21,5 @@ jobs:
       - run: bash gradlew build --console plain
       - run: python tools/verify_port.py
       - run: python -c "from tools.test_together_matrix import verify; verify()"
+
+      - run: python -m py_compile tools/check_fabric263_profile.py

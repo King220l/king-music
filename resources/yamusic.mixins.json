@@ -4,7 +4,8 @@
   "compatibilityLevel": "JAVA_25",
   "client": [
     "KeyboardMixin",
-    "MouseMixin"
+    "MouseMixin",
+    "IntegratedServerShutdownMixin"
   ],
   "injectors": {
     "defaultRequire": 1
